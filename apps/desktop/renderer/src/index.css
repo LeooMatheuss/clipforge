@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-surface-900 text-zinc-200 antialiased overflow-hidden select-none;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a3140;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4254;
+}
+
+.time-input {
+  @apply bg-surface-800 border border-surface-600 rounded px-2 py-1 text-xs font-mono w-28 text-center focus:outline-none focus:border-accent;
+}
+
+.inp {
+  @apply w-full bg-surface-800 border border-surface-600 rounded px-2 py-1.5 text-xs focus:outline-none focus:border-accent;
+}

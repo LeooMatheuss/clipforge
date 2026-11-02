@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "jsx": "react-jsx",
+    "resolveJsonModule": true,
+    "types": ["vite/client"],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@shared-types/*": ["packages/shared-types/*"],
+      "@timeline/*": ["packages/timeline/*"],
+      "@preload/*": ["apps/desktop/preload/*"]
+    }
+  },
+  "include": [
+    "apps/desktop/renderer/**/*.ts",
+    "apps/desktop/renderer/**/*.tsx",
+    "apps/desktop/renderer/**/*.d.ts",
+    "apps/desktop/preload/**/*.ts",
+    "packages/shared-types/**/*.ts",
+    "packages/timeline/**/*.ts"
+  ]
+}

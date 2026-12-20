@@ -1,4 +1,4 @@
-import { contextBridge, ipcRenderer } from 'electron'
+import { contextBridge, ipcRenderer, webUtils } from 'electron'
 import { IPC, type JobEvent } from '@shared-types/ipc'
 import type {
   AppSettings,
@@ -28,6 +28,19 @@ const api = {
     ipcRenderer.invoke(IPC.importPickDirectory, projectId, includeSubdirs),
   importPaths: (paths: string[], projectId: string | null): Promise<ImportResult> =>
     ipcRenderer.invoke(IPC.importPaths, paths, projectId),
+  /**
+   * Caminho absoluto de um File vindo de drag & drop ou <input type="file">.
+   * Substitui `File.path`, removido no Electron 32. Retorna '' quando o File
+   * não corresponde a um arquivo do disco.
+   */
+  getPathForFile: (file: File): string => {
+    if (!(file instanceof File)) return ''
+    try {
+      return webUtils.getPathForFile(file)
+    } catch {
+      return ''
+    }
+  },
   probeFile: (p: string): Promise<MediaInfo> => ipcRenderer.invoke(IPC.probeFile, p),
   mediaExists: (p: string): Promise<boolean> => ipcRenderer.invoke(IPC.mediaExists, p),
   relocateMedia: (mediaId: string): Promise<MediaInfo | { error: string } | null> =>

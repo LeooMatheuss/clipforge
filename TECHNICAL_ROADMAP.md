@@ -29,7 +29,7 @@ Centralizar o diagnóstico técnico do ClipForge e organizar sua evolução, dis
 | **Concluída** | Implementada **e** validada com evidência (§8) |
 | **Descartada** | Rejeitada; ver §9 |
 
-> **ENG-001** foi aprovado e concluído (2026-12-19). Os demais itens são recomendações derivadas da
+> **ENG-001** (2026-12-19), **DEVOPS-001** e **ENG-002** (2026-12-20) foram aprovados e concluídos. Os demais itens são recomendações derivadas da
 > investigação de 2026-12-19 e aguardam decisão.
 
 ### 1.4 Critérios de priorização
@@ -82,10 +82,10 @@ Inventário em §7.
 ### 2.4 Melhorias recomendadas / aprovadas / em andamento / concluídas
 | Situação | Itens |
 |---|---|
-| Recomendadas | todas as de §3, exceto ENG-001 e DEVOPS-001 |
+| Recomendadas | todas as de §3, exceto ENG-001, ENG-002 e DEVOPS-001 |
 | Aprovadas | — |
 | Em andamento | — |
-| Concluídas | ENG-001, DEVOPS-001 (§8) |
+| Concluídas | ENG-001, DEVOPS-001, ENG-002 (§8) |
 
 ---
 
@@ -96,7 +96,7 @@ Visão consolidada:
 | ID | Título | Cat. | Prio | Compl. | Status |
 |---|---|---|---|---|---|
 | ENG-001 | Corrigir `content` do Tailwind | ENG/UX | P1 | S | **Concluída** (2026-12-19) |
-| ENG-002 | Drag & drop com `webUtils.getPathForFile` | ENG | P1 | S | Recomendada |
+| ENG-002 | Drag & drop com `webUtils.getPathForFile` | ENG | P1 | S | **Concluída** (2026-12-20) |
 | ENG-003 | Encerramento e recuperação corretos da fila | ENG | P1 | M | Recomendada |
 | SEC-001 | Validar IPC e reduzir superfície | SEC | P1 | M | Recomendada |
 | SEC-002 | Atualizar Electron e toolchain vulnerável | SEC | P1 | M | Recomendada |
@@ -146,7 +146,7 @@ Todos registrados em **2026-12-19**. Data de conclusão: —.
 - **Dependências:** coordenar com SEC-001 (o novo método do preload também precisa de validação). **Módulos:** `preload/index.ts` (expor `getPathForFile` via `webUtils`), `LibraryView.tsx`, `EditorView.tsx`.
 - **Critérios de aceite:** arrastar 2 vídeos válidos e 1 `.txt` → 2 importados, 1 ignorado com motivo.
 - **Validação:** teste manual documentado no PR (e cenário no E2E quando QA-003 existir).
-- **Status:** Recomendada.
+- **Status:** Concluída — aprovado, implementado e validado em 2026-12-20. O preload expõe `getPathForFile(file)` via `webUtils.getPathForFile` (retorna '' para objetos que não são `File` ou sem caminho); `LibraryView` (drop) e `EditorView` (input oculto) usam essa função no lugar de `File.path`. `npm run typecheck` ok; `npm test` 48/48; `npm run build` ok. Teste manual do critério de aceite (2 vídeos + 1 `.txt` arrastados) confirmado pelo responsável.
 
 ### ENG-003 — Encerramento e recuperação corretos da fila
 - **Categoria:** ENG · **Prioridade:** P1 · **Complexidade:** M
@@ -436,6 +436,7 @@ flowchart LR
 |---|---|---|---|
 | ENG-001 | Corrigir `content` do Tailwind | 2026-12-19 | commit `e231bc7` (`tailwind.config.js`); `npm run build` com classes utilitárias no CSS (12,3 kB → 26,8 kB); `npm run typecheck` ok; `npm test` 48/48; verificação visual em `npm run dev` confirmada pelo responsável |
 | DEVOPS-001 | CI com typecheck e testes | 2026-12-20 | commits `aefa7e0` (`.github/workflows/ci.yml`) e `637f014`; runs verdes `50567731196` (aefa7e0, 1m32s) e do commit `637f014` no PR #1; typecheck, 48/48 testes, build e `npm audit --omit=dev` no runner; ruleset 30020823 exigindo `typecheck · test · build` em `main`/`development` |
+| ENG-002 | Drag & drop com `webUtils.getPathForFile` | 2026-12-20 | preload expõe `getPathForFile` (via `webUtils`); `LibraryView` (drop) e `EditorView` (input) deixam de usar `File.path`; `npm run typecheck` ok; `npm test` 48/48; `npm run build` ok; teste manual (2 vídeos + 1 `.txt` → 2 importados, 1 ignorado com motivo) confirmado pelo responsável |
 
 Regra: um item só entra aqui com (1) referência de commit/PR, (2) saída de `npm run typecheck` e `npm test`, (3) validação dos critérios de aceite do item, incluindo verificação manual quando o critério for de UI.
 
@@ -457,7 +458,7 @@ Observação (não é item descartado, é decisão vigente): migrar para `better
 |---|---|---|---|
 | Vulnerabilidades | `npm audit` high+critical (total / no artefato) | 14 / Electron desatualizado | `npm audit`, `npm audit --omit=dev`, versão do Electron vs. suportadas |
 | Segurança IPC | Handlers com validação / total | 0 / 39 | revisão de `ipc.ts` |
-| Dívida técnica | Itens abertos P1 / P2 | 5 / 12 (ENG-001 e DEVOPS-001 concluídos) | este documento |
+| Dívida técnica | Itens abertos P1 / P2 | 4 / 12 (ENG-001, DEVOPS-001 e ENG-002 concluídos) | este documento |
 | Testes | Testes passando; módulos de main com teste de integração | 48/48; 0 de {job-manager, storage, preview} | `npm test`; `tests/integration` |
 | Confiabilidade | Procedimento E2E manual passa integralmente | não executado nesta revisão | `tests/e2e/README.md` |
 | Performance | Tempo de exportação fast/precise (benchmark) e escritas do banco por minuto com 8 jobs | não medido | `scripts/benchmark.sh`; instrumentação de PERF-001 |

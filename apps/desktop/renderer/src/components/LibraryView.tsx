@@ -75,7 +75,7 @@ export default function LibraryView() {
         onDrop={(e) => {
           e.preventDefault()
           setDragOver(false)
-          const paths = Array.from(e.dataTransfer.files).map((f) => (f as File & { path?: string }).path ?? '')
+          const paths = Array.from(e.dataTransfer.files).map((f) => api.getPathForFile(f))
           void doImport(paths.filter(Boolean))
         }}
         className={`rounded-xl border-2 border-dashed transition-colors ${

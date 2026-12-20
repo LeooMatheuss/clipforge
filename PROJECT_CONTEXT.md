@@ -22,10 +22,10 @@ Legenda de confiança usada neste documento:
 | Objetivo | Extrair muitos trechos de vídeos longos de forma rápida e precisa, preservando qualidade |
 | Problema resolvido | Editores completos são pesados para a tarefa "marcar N trechos e exportar todos"; ferramentas online exigem upload |
 | Público-alvo | Criadores de Shorts/Reels/TikTok, editores de podcasts, entrevistas, lives e gravações longas, em Linux |
-| Estágio | **Pré-release / MVP** — versão `0.1.0`, sem release publicada; CI no GitHub Actions criado em 2026-12-19 |
+| Estágio | **Pré-release / MVP** — versão `0.1.0`, sem release publicada; repositório público; CI no GitHub Actions passando |
 | Plataforma | Linux (Ubuntu 20.04+ documentado); empacotamento só para Linux |
 | Licença | MIT |
-| Repositório | GitHub, branches `main` e `development` (idênticas nesta revisão) |
+| Repositório | GitHub (público desde 2026-12-19), branches `main` e `development` (idênticas nesta revisão) |
 
 **Escopo:** importação, reprodução, marcação de trechos, sugestões automáticas (silêncio/cena), exportação em fila com várias opções de codificação, projetos persistentes.
 **Fora de escopo:** edição multipista, efeitos, transições, títulos, composição, upload/publicação em redes, processamento em nuvem.
@@ -466,7 +466,7 @@ Nenhuma decisão pendente registrada. Propostas de mudança (ex.: atualizar Elec
 - Waveform limitada a 4 h de áudio / 120 s de processamento; thumbnails limitadas a 60 por vídeo.
 
 ### 13.2 Operacionais
-- Sem release, sem assinatura de pacote, sem logs em arquivo. CI recém-criado (DEVOPS-001).
+- Sem release, sem assinatura de pacote, sem logs em arquivo. CI ativo e passando; sem proteção de branch exigindo o check (DEVOPS-001).
 - `.deb` não declara dependência de `ffmpeg`.
 - `package.json` contém autor/homepage placeholder (`clipforge@localhost`, `clipforge.local`) usados pelo electron-builder nos metadados do pacote.
 

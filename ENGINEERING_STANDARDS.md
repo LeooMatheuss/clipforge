@@ -385,7 +385,7 @@ Antes de publicar release ou tornar o repositório público: checklist §15 + `n
 | Requisitos | Node 20+ (documentado; testado nesta revisão com Node 22), ffmpeg/ffprobe no sistema. DEVERIA existir `engines` no `package.json` e `.nvmrc` (QA-002). |
 | Build | `electron-vite build` → `out/main`, `out/preload`, `out/renderer`. |
 | Empacotamento | `electron-builder` (Linux: AppImage + deb, `asar: true`, saída `release/`). ⚠ O `.deb` não declara dependência de `ffmpeg`; empacotamento não validado nesta revisão (DEVOPS-002). |
-| CI/CD | ❌ inexistente. Mínimo exigido: typecheck + testes (com ffmpeg) em PR (DEVOPS-001). |
+| CI/CD | `.github/workflows/ci.yml` (GitHub Actions) em PR e push para `main`/`development`: Ubuntu 24.04, Node 22, ffmpeg via apt, `npm ci`, typecheck, testes, build, `npm audit --omit=dev --audit-level=high`. Alterar o workflow exige PR próprio. Não há CD (releases são manuais). |
 | Health checks | Não aplicável a serviço; o equivalente é a tela de Configurações mostrar ffmpeg resolvido/versão (`getHardwareInfo`). Falta aviso proativo quando ffmpeg está ausente. |
 | Backup | Dados do usuário em `~/.config/clipforge/` (Linux). Ver §6.6. |
 | Gestão de configuração | Configurações do app no SQLite; configuração de build nos arquivos da raiz. |

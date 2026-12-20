@@ -1,0 +1,56 @@
+# CI do ClipForge — gate de merge (ENGINEERING_STANDARDS §8.3, roadmap DEVOPS-001).
+# Roda typecheck, testes (unitários + integração real com FFmpeg), build e
+# auditoria das dependências de runtime.
+name: CI
+
+on:
+  pull_request:
+    branches: [main, development]
+  push:
+    branches: [main, development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: typecheck · test · build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      # tests/media gera e corta vídeos reais com ffmpeg/ffprobe
+      - name: Instalar FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version | head -1
+
+      # o binário do Electron é necessário: @core/paths importa 'electron'
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Testes
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      # só dependências que entram no artefato; a toolchain de dev é
+      # acompanhada em SEC-002
+      - name: Auditoria (runtime)
+        run: npm audit --omit=dev --audit-level=high

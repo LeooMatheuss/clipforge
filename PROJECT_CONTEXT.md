@@ -22,7 +22,7 @@ Legenda de confiança usada neste documento:
 | Objetivo | Extrair muitos trechos de vídeos longos de forma rápida e precisa, preservando qualidade |
 | Problema resolvido | Editores completos são pesados para a tarefa "marcar N trechos e exportar todos"; ferramentas online exigem upload |
 | Público-alvo | Criadores de Shorts/Reels/TikTok, editores de podcasts, entrevistas, lives e gravações longas, em Linux |
-| Estágio | **Pré-release / MVP** — versão `0.1.0`, um commit, sem release publicada, sem CI |
+| Estágio | **Pré-release / MVP** — versão `0.1.0`, sem release publicada; CI no GitHub Actions criado em 2026-12-19 |
 | Plataforma | Linux (Ubuntu 20.04+ documentado); empacotamento só para Linux |
 | Licença | MIT |
 | Repositório | GitHub, branches `main` e `development` (idênticas nesta revisão) |
@@ -215,6 +215,7 @@ Clipforge/                      raiz do repositório Git
 ├── tsconfig*.json              projetos node e web (strict)
 ├── tailwind.config.js, postcss.config.js
 ├── electron-builder.yml        Linux AppImage/deb, saída release/
+├── .github/workflows/ci.yml    CI: typecheck, testes (com ffmpeg), build e audit
 ├── ENGINEERING_STANDARDS.md, PROJECT_CONTEXT.md, TECHNICAL_ROADMAP.md
 └── out/                        build gerado (ignorado pelo Git)
 ```
@@ -424,7 +425,7 @@ Não há `.env`, segredos, Docker nem banco externo. O banco é criado automatic
 | Ambiente | Existe? | Características |
 |---|---|---|
 | Desenvolvimento | sim | `npm run dev`, renderer servido pelo Vite, DevTools disponíveis por padrão do Electron |
-| Teste automatizado | local apenas | Vitest com ffmpeg do sistema; sem CI |
+| Teste automatizado | local e GitHub Actions | Vitest com ffmpeg do sistema; CI (`.github/workflows/ci.yml`) roda typecheck, testes, build e audit em PRs e pushes para `main`/`development` |
 | Homologação | não | — |
 | Produção | **não confirmado** | não há release publicada; o pacote AppImage/.deb não foi gerado/testado nesta revisão |
 
@@ -465,7 +466,7 @@ Nenhuma decisão pendente registrada. Propostas de mudança (ex.: atualizar Elec
 - Waveform limitada a 4 h de áudio / 120 s de processamento; thumbnails limitadas a 60 por vídeo.
 
 ### 13.2 Operacionais
-- Sem CI, sem release, sem assinatura de pacote, sem logs em arquivo.
+- Sem release, sem assinatura de pacote, sem logs em arquivo. CI recém-criado (DEVOPS-001).
 - `.deb` não declara dependência de `ffmpeg`.
 - `package.json` contém autor/homepage placeholder (`clipforge@localhost`, `clipforge.local`) usados pelo electron-builder nos metadados do pacote.
 

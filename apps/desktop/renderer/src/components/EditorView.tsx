@@ -196,7 +196,7 @@ export default function EditorView() {
           accept="video/*"
           onChange={async (e) => {
             const paths = Array.from(e.target.files ?? [])
-              .map((f) => (f as File & { path?: string }).path ?? '')
+              .map((f) => api.getPathForFile(f))
               .filter(Boolean)
             if (paths.length) {
               await api.importPaths(paths, currentProject?.id ?? null)

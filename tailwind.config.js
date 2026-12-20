@@ -1,6 +1,12 @@
+const path = require('path')
+
+// caminhos absolutos: o Tailwind resolve `content` a partir do cwd, e o
+// electron-vite usa apps/desktop/renderer como root do renderer
+const renderer = path.join(__dirname, 'apps/desktop/renderer')
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ['./src/renderer/index.html', './src/renderer/src/**/*.{ts,tsx}'],
+  content: [path.join(renderer, 'index.html'), path.join(renderer, 'src/**/*.{ts,tsx}')],
   darkMode: 'class',
   theme: {
     extend: {

@@ -84,8 +84,8 @@ Inventário em §7.
 |---|---|
 | Recomendadas | todas as de §3, exceto ENG-001 e DEVOPS-001 |
 | Aprovadas | — |
-| Em andamento | DEVOPS-001 — CI verde; falta só a proteção de branch (configuração no GitHub) |
-| Concluídas | ENG-001 (§8) |
+| Em andamento | — |
+| Concluídas | ENG-001, DEVOPS-001 (§8) |
 
 ---
 
@@ -111,7 +111,7 @@ Visão consolidada:
 | DB-002 | Transações, recuperação de banco corrompido e backup | DB | P2 | M | Recomendada |
 | PERF-001 | Reduzir custo de eventos de progresso | PERF | P2 | M | Recomendada |
 | QA-001 | Testes de job-manager, storage e IPC | QA | P2 | M | Recomendada |
-| DEVOPS-001 | CI com typecheck e testes | DEVOPS | P2 | S | Em andamento (falta proteção de branch) |
+| DEVOPS-001 | CI com typecheck e testes | DEVOPS | P2 | S | **Concluída** (2026-12-20) |
 | OBS-001 | Log local estruturado | OBS | P2 | S | Recomendada |
 | DOC-001 | Alinhar documentação de usuário ao código | DOC | P2 | S | Recomendada |
 | ENG-007 | Atalhos com Alt e remoção de código morto | ENG | P3 | S | Recomendada |
@@ -282,7 +282,7 @@ Todos registrados em **2026-12-19**. Data de conclusão: —.
 - **Módulos:** `.github/workflows/ci.yml` (novo).
 - **Critérios de aceite:** workflow em PR e push para `main`/`development`: `npm ci`, `apt install ffmpeg`, `npm run typecheck`, `npm test`, `npm audit --omit=dev`; proteção de branch exigindo o check (configuração no GitHub, pelo responsável).
 - **Validação:** execução verde registrada.
-- **Status:** Em andamento — aprovado e implementado em 2026-12-19 (`.github/workflows/ci.yml`): Ubuntu 24.04, Node 22, `npm ci`, ffmpeg via apt, typecheck, testes, build e `npm audit --omit=dev --audit-level=high`. Passos executados localmente com sucesso (typecheck ok, 48/48, build ok, audit 0). Primeira execução verde no GitHub Actions em 2026-12-19: run `50567731196` (PR #1, commit `aefa7e0`), job em 1m32s, todos os passos com sucesso, FFmpeg 6.1.1 no runner. **Pendente:** regra de proteção de branch em `main`/`development` exigindo o check `typecheck · test · build` (configuração no GitHub, pelo responsável).
+- **Status:** **Concluída** em 2026-12-20 — aprovado e implementado em 2026-12-19 (`.github/workflows/ci.yml`): Ubuntu 24.04, Node 22, `npm ci`, ffmpeg via apt, typecheck, testes, build e `npm audit --omit=dev --audit-level=high`. Passos executados localmente com sucesso (typecheck ok, 48/48, build ok, audit 0). Primeira execução verde no GitHub Actions em 2026-12-19: run `50567731196` (PR #1, commit `aefa7e0`), job em 1m32s, todos os passos com sucesso, FFmpeg 6.1.1 no runner. Proteção configurada em 2026-12-20 a pedido do responsável: ruleset `CI obrigatório (main, development)` (id 30020823, ativo) com a regra `required_status_checks` exigindo `typecheck · test · build` (GitHub Actions) em `refs/heads/main` e `refs/heads/development`; sem exigência de branch atualizada; sem bypass. Confirmado via `GET /rules/branches/{main,development}`.
 
 ### OBS-001 — Log local estruturado
 - **Categoria:** OBS · **Prioridade:** P2 · **Complexidade:** S
@@ -435,6 +435,7 @@ flowchart LR
 | ID | Título | Data | Evidência (PR/commit, testes, verificação manual) |
 |---|---|---|---|
 | ENG-001 | Corrigir `content` do Tailwind | 2026-12-19 | commit `e231bc7` (`tailwind.config.js`); `npm run build` com classes utilitárias no CSS (12,3 kB → 26,8 kB); `npm run typecheck` ok; `npm test` 48/48; verificação visual em `npm run dev` confirmada pelo responsável |
+| DEVOPS-001 | CI com typecheck e testes | 2026-12-20 | commits `aefa7e0` (`.github/workflows/ci.yml`) e `637f014`; runs verdes `50567731196` (aefa7e0, 1m32s) e do commit `637f014` no PR #1; typecheck, 48/48 testes, build e `npm audit --omit=dev` no runner; ruleset 30020823 exigindo `typecheck · test · build` em `main`/`development` |
 
 Regra: um item só entra aqui com (1) referência de commit/PR, (2) saída de `npm run typecheck` e `npm test`, (3) validação dos critérios de aceite do item, incluindo verificação manual quando o critério for de UI.
 
@@ -456,12 +457,12 @@ Observação (não é item descartado, é decisão vigente): migrar para `better
 |---|---|---|---|
 | Vulnerabilidades | `npm audit` high+critical (total / no artefato) | 14 / Electron desatualizado | `npm audit`, `npm audit --omit=dev`, versão do Electron vs. suportadas |
 | Segurança IPC | Handlers com validação / total | 0 / 39 | revisão de `ipc.ts` |
-| Dívida técnica | Itens abertos P1 / P2 | 5 / 13 (ENG-001 concluído) | este documento |
+| Dívida técnica | Itens abertos P1 / P2 | 5 / 12 (ENG-001 e DEVOPS-001 concluídos) | este documento |
 | Testes | Testes passando; módulos de main com teste de integração | 48/48; 0 de {job-manager, storage, preview} | `npm test`; `tests/integration` |
 | Confiabilidade | Procedimento E2E manual passa integralmente | não executado nesta revisão | `tests/e2e/README.md` |
 | Performance | Tempo de exportação fast/precise (benchmark) e escritas do banco por minuto com 8 jobs | não medido | `scripts/benchmark.sh`; instrumentação de PERF-001 |
 | Manutenibilidade | Typecheck limpo; código morto conhecido | limpo; ~10 símbolos | `npm run typecheck`; PROJECT_CONTEXT §13.4 |
 | Cobertura documental | Divergências conhecidas docs×código | 7 (DOC-001) | revisão a cada release |
-| Estabilidade operacional | Pacote validado; CI verde nos últimos N merges | não / CI verde no PR #1 (1 execução) | DEVOPS-001, DEVOPS-002 |
+| Estabilidade operacional | Pacote validado; CI verde nos últimos N merges | não / CI verde no PR #1 (2 execuções); check obrigatório em `main`/`development` | DEVOPS-001, DEVOPS-002 |
 
 Cobertura percentual de linhas não é usada como meta até existir medição configurada; não deve substituir os critérios acima.

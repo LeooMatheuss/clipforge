@@ -466,7 +466,7 @@ Nenhuma decisão pendente registrada. Propostas de mudança (ex.: atualizar Elec
 - Waveform limitada a 4 h de áudio / 120 s de processamento; thumbnails limitadas a 60 por vídeo.
 
 ### 13.2 Operacionais
-- Sem release, sem assinatura de pacote, sem logs em arquivo. CI ativo e passando; sem proteção de branch exigindo o check (DEVOPS-001).
+- Sem release, sem assinatura de pacote, sem logs em arquivo. CI ativo e passando; o check `typecheck · test · build` é obrigatório em `main` e `development` (ruleset no GitHub, DEVOPS-001).
 - `.deb` não declara dependência de `ffmpeg`.
 - `package.json` contém autor/homepage placeholder (`clipforge@localhost`, `clipforge.local`) usados pelo electron-builder nos metadados do pacote.
 

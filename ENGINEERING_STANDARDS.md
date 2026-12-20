@@ -348,7 +348,7 @@ Estado observado: `main` e `development` (remoto `origin` no GitHub), atualmente
 | `development` | Integração contínua do trabalho. |
 | `feat/<slug>`, `fix/<slug>`, `docs/<slug>`, `chore/<slug>`, `sec/<slug>` | Trabalho, a partir de `development`. |
 
-Proteção de branches (recomendado configurar no GitHub — não verificável a partir do repositório): `main` sem push direto, exigir PR e CI verde (DEVOPS-001).
+Proteção de branches (GitHub, ruleset `CI obrigatório (main, development)` desde 2026-12-20): `main` e `development` exigem o check `typecheck · test · build` verde. Isso também bloqueia push direto de commits sem o check; o fluxo é sempre via PR. Exigir revisão de PR ainda não está configurado (recomendação).
 
 ### 9.2 Commits
 - Convenção: **Conventional Commits** — `tipo(escopo): descrição` com tipos `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `chore`, `build`, `ci`, `sec`. Escopo = módulo (`job-manager`, `export-engine`, `renderer`, `ipc`…).
